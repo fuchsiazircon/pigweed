@@ -16,6 +16,7 @@ load(
     "//pw_build:pigweed.bzl",
     "pw_cc_test",
 )
+load("@com_google_emboss//:build_defs.bzl", "emboss_cc_library")
 
 package(default_visibility = ["//visibility:public"])
 
@@ -99,6 +100,47 @@ pw_cc_test(
     ],
 )
 
+emboss_cc_library(
+    name = "emboss_hci_common",
+    srcs = ["public/pw_bluetooth/hci_common.emb"],
+)
+
+emboss_cc_library(
+    name = "emboss_hci_commands",
+    srcs = ["public/pw_bluetooth/hci_commands.emb"],
+    deps = [":emboss_hci_common"],
+)
+
+emboss_cc_library(
+    name = "emboss_hci_events",
+    srcs = ["public/pw_bluetooth/hci_events.emb"],
+    deps = [":emboss_hci_common"],
+)
+
+emboss_cc_library(
+    name = "emboss_hci_vendor",
+    srcs = ["public/pw_bluetooth/hci_vendor.emb"],
+    deps = [":emboss_hci_common"],
+)
+
+
+emboss_cc_library(
+    name = "emboss_hci_test",
+    srcs = ["public/pw_bluetooth/hci_test.emb"],
+    deps = [":emboss_hci_common"],
+)
+
+cc_library(
+    name = "emboss_hci_group",
+    deps = [
+      ":emboss_hci_commands",
+      ":emboss_hci_common",
+      ":emboss_hci_events",
+      ":emboss_hci_vendor",
+    ]
+)
+
+
 # Bazel support for Emboss has not been configured yet, but we need to satisfy
 # presubmit.
 filegroup(
@@ -109,3 +151,4 @@ filegroup(
         "size_report/make_view_and_write.cc",
     ],
 )
+
