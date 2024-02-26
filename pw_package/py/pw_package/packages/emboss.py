@@ -31,7 +31,7 @@ class Emboss(pw_package.git_repo.GitRepo):
                 "https://pigweed.googlesource.com"
                 "/third_party/github/google/emboss"
             ),
-            commit="ac5e59b3be7ccac05921fff6ec274ff56b095ae6",
+            commit="69bb1372053fc3cb8a16180497970465ae2ed66d",
             **kwargs,
         )
 
