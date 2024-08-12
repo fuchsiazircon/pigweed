@@ -14,6 +14,8 @@
 
 import("//build_overrides/pigweed.gni")
 import("$dir_pw_third_party/emboss/emboss.gni")
+import("$dir_pw_third_party_emboss/build_defs.gni")
+
 
 # Compiles a .emb file into a .h file.
 # $dir_pw_third_party_emboss must be set to the path of your Emboss
@@ -102,7 +104,7 @@ template("emboss_cc_library") {
       }
     }
 
-    sources = [
+    sources = embossc_py_files + [
       "$dir_pw_third_party_emboss/compiler/__init__.py",
       "$dir_pw_third_party_emboss/compiler/back_end/__init__.py",
       "$dir_pw_third_party_emboss/compiler/back_end/cpp/__init__.py",
