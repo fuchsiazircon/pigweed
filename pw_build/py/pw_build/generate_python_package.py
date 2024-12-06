@@ -134,6 +134,7 @@ def _collect_all_files(
     pkg_data: dict[str, Set[str]] = defaultdict(set)
 
     # Add all non-source files to package data.
+    print('PKGDATA: ', files)
     for file in (f for f in files if f.suffix != '.py'):
         pkg = file.parent
 

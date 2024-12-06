@@ -36,6 +36,7 @@ declare_args() {
   # To override the protobuf compiler used set this to the GN target that builds
   # the protobuf compiler.
   pw_protobuf_compiler_PROTOC_TARGET = ""
+  pw_protobuf_compiler_PROTOC_PYTHON_DEPS = []
 }
 
 if (pw_protobuf_compiler_PROTOC_TARGET == "" &&
@@ -86,6 +87,7 @@ template("_pw_invoke_protoc") {
       # be created. Instead, use python_metadata_deps to only add
       # pw_protobuf_compiler to the PYTHONPATH.
       python_deps = []
+      _pw_internal_run_in_venv = false
 
       # Add pw_protobuf_compiler and its dependencies to the PYTHONPATH when
       # running this action.
@@ -94,6 +96,15 @@ template("_pw_invoke_protoc") {
       python_deps = []
       if (defined(invoker.python_deps)) {
         python_deps += invoker.python_deps
+      }
+
+      # Add python deps that should be added to PYTHONPATH to for
+      # protoc to run.
+      if (pw_protobuf_compiler_PROTOC_PYTHON_DEPS != []) {
+        foreach(dep, pw_protobuf_compiler_PROTOC_PYTHON_DEPS) {
+          _dep_label = get_label_info(dep, "label_no_toolchain")
+          python_deps += [ "${_dep_label}($pw_build_PYTHON_TOOLCHAIN)" ]
+        }
       }
 
       deps = [
@@ -814,5 +825,6 @@ template("pw_proto_library") {
              "//",
            ] + _protobuf_generators
     stamp = true
+    _pw_internal_run_in_venv = false
   }
 }

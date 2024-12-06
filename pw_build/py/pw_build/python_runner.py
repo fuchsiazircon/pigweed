@@ -302,7 +302,7 @@ def main(  # pylint: disable=too-many-arguments,too-many-branches,too-many-local
             ]
         )
 
-    if python_virtualenv and python_paths_list and not is_pip_command:
+    if python_paths_list and not is_pip_command:
         python_path_prepend = os.pathsep.join(
             str(p) for p in set(python_paths_list)
         )

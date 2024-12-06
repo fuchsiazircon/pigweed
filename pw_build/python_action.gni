@@ -91,6 +91,12 @@ template("pw_python_action") {
     }
   }
 
+  if (defined(invoker.extra_python_paths)) {
+    foreach(variable, invoker.extra_python_paths) {
+      _script_args += [ "--extra-python-path=$variable" ]
+    }
+  }
+
   if (defined(invoker.inputs)) {
     _inputs = invoker.inputs
   } else {
