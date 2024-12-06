@@ -58,6 +58,9 @@ template("pw_mirror_tree") {
         string_replace("${target_name}_${_stripped_source}", "/", ".")
 
     copy(_subtarget_name) {
+      # print("COPYSOURCE")
+      # print(source)
+      # print("${invoker.directory}/${_stripped_source}")
       sources = [ source ]
       outputs = [ "${invoker.directory}/${_stripped_source}" ]
       deps = _deps
