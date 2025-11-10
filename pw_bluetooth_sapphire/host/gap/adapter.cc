@@ -447,15 +447,6 @@ class AdapterImpl final : public Adapter {
     bool offloading_enabled = false;
     uint8_t max_filters = 0;
 
-    constexpr pw::bluetooth::Controller::FeaturesBits feature =
-        pw::bluetooth::Controller::FeaturesBits::kAndroidVendorExtensions;
-    if (state().IsControllerFeatureSupported(feature) &&
-        state().android_vendor_capabilities.has_value() &&
-        state().android_vendor_capabilities->supports_filtering()) {
-      offloading_enabled = true;
-      max_filters = state().android_vendor_capabilities->max_filters();
-    }
-
     bt_log(INFO,
            "gap",
            "controller support for offloaded packet filtering: %s, "
